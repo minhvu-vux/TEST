@@ -1,0 +1,318 @@
+/* --- 1. Reset & Variables --- */
+:root {
+    --primary-pink: #d4a5a5;
+    --soft-pink: #fdfbf7;
+    --milk-white: #fffdf5;
+    --gold: #c5a059;
+    --text-dark: #4a4a4a;
+    --text-light: #7a7a7a;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --transition: all 0.4s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--milk-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Canvas Background --- */
+#petalsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Nằm dưới nội dung nhưng trên background tĩnh */
+    pointer-events: none;
+}
+
+/* --- Typography & Utilities --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary-pink);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- 1. Hero Section --- */
+.hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Ảnh nền Parallax */
+    background-image: url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Hiệu ứng Parallax CSS */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+/* --- 1. Hero Section (Tiếp tục) --- */
+    /* Gradient phủ lên ảnh nền để chữ dễ đọc hơn */
+    background: linear-gradient(135deg, rgba(255, 253, 245, 0.85) 0%, rgba(255, 240, 245, 0.7) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #8e5b5b;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.5s ease-out;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    font-style: italic;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+/* Nút cuộn mượt */
+.btn-scroll {
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--primary-pink);
+    color: var(--primary-pink);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: var(--transition);
+    animation: fadeInUp 1.5s ease-out 0.5s backwards;
+}
+
+.btn-scroll:hover {
+    background: var(--primary-pink);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 165, 165, 0.4);
+}
+
+/* --- 2. Gallery Section --- */
+.gallery-section {
+    padding: 80px 0;
+    background: var(--milk-white);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    opacity: 0; /* Ẩn ban đầu cho animation */
+    transform: translateY(30px);
+}
+
+.gallery-item.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.img-wrapper {
+    overflow: hidden;
+    height: 250px;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover .img-wrapper img {
+    transform: scale(1.1); /* Zoom nhẹ khi hover */
+}
+
+.caption {
+    padding: 20px;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    background: #fff;
+}
+
+/* --- 3. Tribute Section --- */
+.tribute-section {
+    padding: 100px 0;
+    background: linear-gradient(to bottom, var(--milk-white), #fff0f5);
+    position: relative;
+}
+
+.tribute-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.tribute-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border: 1px solid rgba(212, 165, 165, 0.1);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.tribute-card.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tribute-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(212, 165, 165, 0.2);
+}
+
+.icon-heart, .icon-star, .icon-sun {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.tribute-card h3 {
+    margin-bottom: 15px;
+    color: var(--primary-pink);
+}
+
+.tribute-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* --- 4. Footer --- */
+footer {
+    background: #fff;
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-content p {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: var(--primary-pink);
+    font-weight: 700;
+}
+
+/* --- Music Button --- */
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary-pink);
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(212, 165, 165, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: #c08e8e;
+}
+
+/* --- Animations Keyframes --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1rem; }
+    .section-title { font-size: 2rem; }
+    .tribute-card { padding: 30px 20px; }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri Ân 08.03 - Gửi Cô Và Các Bạn</title>
+    
+    <!-- Google Fonts: Playfair Display (Sang trọng) & Lato (Sạch sẽ) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome cho Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas cho hiệu ứng cánh hoa rơi -->
+    <canvas id="petalsCanvas"></canvas>
+
+    <!-- Nhạc nền -->
+    <!-- Thay 'piano.mp3' bằng file nhạc của bạn -->
+    <audio id="bgMusic" loop>
+        <source src="piano.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ audio.
+    </audio>
+
+    <!-- Nút bật/tắt nhạc -->
+    <button id="musicToggle" class="music-btn" aria-label="Bật nhạc">
+        <i class="fas fa-play"></i>
+    </button>
+
+    <!-- 1. Hero Section -->
+    <header class="hero" id="home">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Tri Ân 08.03</h1>
+            <p class="fade-in delay-1">
+                "Gửi những người phụ nữ tuyệt vời nhất.<br>
+                Cảm ơn cô giáo - người lái đò thầm lặng,<br>
+                Cảm ơn các bạn nữ - những đóa hoa rực rỡ của lớp.<br>
+                Chúc một nửa thế giới luôn xinh đẹp, hạnh phúc và thành công."
+            </p>
+            <a href="#journey" class="btn-scroll fade-in delay-2">
+                <i class="fas fa-chevron-down"></i> Xem Hành Trình Kỷ Niệm
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Section Hành Trình Kỷ Niệm (Gallery) -->
+    <section class="gallery-section" id="journey">
+        <div class="container">
+            <h2 class="section-title reveal">Hành Trình Kỷ Niệm</h2>
+            <div class="gallery-grid">
+                <!-- Ảnh 1 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1516961642265-531546e84af2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cô giáo">
+                    </div>
+                    <div class="caption">Người lái đò thầm lặng</div>
+                </div>
+                <!-- Ảnh 2 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bạn bè">
+                    </div>
+                    <div class="caption">Nụ cười tuổi học trò</div>
+                </div>
+                <!-- Ảnh 3 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1490750967868-58cb75069ed6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Hoa">
+                    </div>
+                    <div class="caption">Vẻ đẹp dịu dàng</div>
+                </div>
+                <!-- Ảnh 4 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Lớp học">
+                    </div>
+                    <div class="caption">Khoảng khắc đáng nhớ</div>
+                </div>
+                <!-- Ảnh 5 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Quà tặng">
+                    </div>
+                    <div class="caption">Từng món quà nhỏ</div>
+                </div>
+                <!-- Ảnh 6 -->
+                <div class="gallery-item reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cảm xúc">
+                    </div>
+                    <div class="caption">Tình cảm chân thành</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Section Lời Tri Ân -->
+    <section class="tribute-section">
+        <div class="container">
+            <h2 class="section-title reveal">Lời Tri Ân</h2>
+            <div class="tribute-grid">
+                <div class="tribute-card reveal">
+                    <i class="fas fa-heart icon-heart"></i>
+                    <h3>Gửi Cô Giáo</h3>
+                    <p>Cảm ơn cô đã luôn kiên nhẫn, bao dung và dìu dắt chúng em nên người. Những bài giảng của cô không chỉ là kiến thức mà còn là bài học về lòng nhân ái.</p>
+                </div>
+                <div class="tribute-card reveal">
+                    <i class="fas fa-star icon-star"></i>
+                    <h3>Gửi Các Bạn Nữ</h3>
+                    <p>Cảm ơn vì đã luôn là những người bạn tuyệt vời, luôn hỗ trợ và chia sẻ. Chúc các bạn luôn xinh đẹp, tự tin và tỏa sáng theo cách riêng của mình.</p>
+                </div>
+                <div class="tribute-card reveal">
+                    <i class="fas fa-sun icon-sun"></i>
+                    <h3>Gửi Người Phụ Nữ</h3>
+                    <p>Chúc mừng ngày 8/3. Mong rằng mọi khó khăn sẽ tan biến, chỉ còn lại niềm vui và hạnh phúc trong cuộc sống của mỗi bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>Tập thể con trai lớp <span class="highlight">9A1</span> gửi yêu thương 08.03</p>
+            <p class="copyright">&copy; 2026 Designed with Love</p>
+        </div>
+    </footer>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+</body>
+</html>
